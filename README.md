@@ -1,46 +1,68 @@
-# Haptic Map Schematic, by Bouronikos Christos
+![Haptic Map Schematic. Two views of Central Square in Larissa, Greece. The A4 diagram groups nearby buildings into hatched blocks and marks green spaces with dots.](assets/haptic-map.svg)
 
-Live site: [https://christosbouronikos.github.io/haptic-map-schematic/](https://christosbouronikos.github.io/haptic-map-schematic/)
+[Central Square, Larissa](https://www.openstreetmap.org/#map=18/39.638265/22.416059) · Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 
-A GitHub Pages-ready React/Vite app for selecting an OpenStreetMap area and generating a top-down A4 schematic for visual impairment accessibility planning.
+**Haptic Map Schematic** turns OpenStreetMap data into A4 tactile maps for blind and low-vision readers. Choose which streets, buildings and landmarks to include, then add a legend in **Greek, Greek Braille or both**.
 
-## Author
+<p align="center">
+  <strong><a href="https://christosbouronikos.github.io/haptic-map-schematic/">Create a tactile map</a></strong> · <a href="#try-it-in-larissa">Try the example</a> · <a href="#ελληνικά" lang="el">Ελληνικά</a>
+</p>
 
-- Bouronikos Christos
-- Email: [chrisbouronikos@gmail.com](mailto:chrisbouronikos@gmail.com)
-- GitHub: [https://github.com/ChristosBouronikos](https://github.com/ChristosBouronikos)
-- PayPal: [https://paypal.me/christosbouronikos](https://paypal.me/christosbouronikos)
+## Try it in Larissa
 
-## Features
+1. **Frame the square.** The app opens in Larissa, Greece. Center the dashed outline on **Κεντρική Πλατεία** (Central Square). Choose **Portrait** and set **Selection coverage** to **330 m**.
+2. **Simplify the map.** Keep only **Roads**, **Buildings** and **Parks** selected. Choose **Swell paper**, turn off **Labels** and set **Preview quality** to **Export quality**. Select **Generate schematic**.
+3. **Check the A4 preview.** Follow the diagonal paths across the square. If buildings run together, reduce **Building group distance**. Check the legend, then download your map.
 
-- Leaflet map centered on Larissa, Greece.
-- Adjustable selected area size with portrait/landscape A4 aspect handling.
-- OpenStreetMap feature extraction through public Overpass API mirrors.
-- English/Greek UI toggle.
-- User controls for feature categories, stronger road/building spacing, simplification, line thickness, labels, and legend.
-- Feature importance controls for landmarks, minor roads, pedestrian routes, and dense buildings.
-- Optional close-building grouping with a meter-based merge distance for dense central areas.
-- Tactile presets for plain paper preview, low-vision high contrast, swell paper, embosser, and laser cut.
-- Preview quality modes for fast preview, detailed preview, and export quality.
-- Preview-only export settings for A4 orientation, margins, scale bar, north arrow, legend position, title, and footer.
-- Preview-only landmark label toggle for hiding school, church, park, medical, and public-service labels.
-- Landmark summary panel for including or excluding detected schools, churches, parks, medical places, and public buildings.
-- Compact bottom-left legend with Greek text, Modern Greek Braille, or both.
-- A4 preview and export to SVG, PNG, and PDF.
-- Standout Contact Developer panel plus a post-download contact/support prompt with email, GitHub, and PayPal links.
-- Slow/offline Overpass handling with progress messages, retry guidance, and a lighter fallback request when dense building data fails.
+<details>
+<summary><strong>View the full A4 sheet with its Greek and Braille legend</strong></summary>
 
-## Run Locally
+![Portrait A4 map of Central Square. Two diagonal paths cross between dotted park areas. The legend shows Πάρκα for parks, Κτίρια for buildings and Δρόμοι for roads, each with Greek Braille.](assets/larissa-a4.svg)
+
+</details>
+
+## Choose a format
+
+- **SVG** keeps the map editable in a vector graphics editor.
+- **PDF** puts the map on an A4 page for printing.
+- **PNG** gives you an image sized for A4 at 300 dpi for a document or handout.
+
+The downloads use the current preview, including its quality, margins, labels and legend. If you move the map, resize the selection or change feature categories, select **Generate schematic** again to fetch the new data.
+
+For a high-contrast visual map, choose **Low vision high contrast**. For a tactile copy, check the spacing, textures and Braille on a test print with the intended reader.
+
+## Ελληνικά
+
+<div lang="el">
+
+[Ανοίξτε την εφαρμογή](https://christosbouronikos.github.io/haptic-map-schematic/) και επιλέξτε την ελληνική σημαία. Ορίστε την περιοχή στον χάρτη και διαλέξτε ποια στοιχεία θα εμφανίζονται. Στη **Γλώσσα υπομνήματος** επιλέξτε **Ελληνικά και ελληνικό Braille**. Πατήστε **Δημιουργία σχεδίου** και κατεβάστε τον χάρτη σε SVG, PDF ή PNG.
+
+</div>
+
+<details>
+<summary><strong>Development and map data</strong></summary>
+
+The app uses React, Vite and Leaflet. From the repository root, install the dependencies and start the development server.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Build
+Run `npm run build` to create the production site in `dist/`.
 
-```bash
-npm run build
-```
+The app requests OpenStreetMap features from public Overpass servers. If a request that includes buildings fails, the app retries without them. Try a smaller area if you need building outlines.
 
-The Vite base path is `./`, so the generated `dist` folder can run from a GitHub Pages project site path.
+</details>
+
+[Report an issue](https://github.com/ChristosBouronikos/haptic-map-schematic/issues) · [HapticRoutes for 3D-printable routes](https://hapticroutes.cbouronikos.com/) · [TactileFloorplans](https://tactilefloorplans.cbouronikos.com/)
+
+---
+
+Created by [Christos Bouronikos](https://github.com/ChristosBouronikos).
+
+<p align="center">
+  <a href="mailto:cbouronikos@uth.gr"><img src="assets/email.svg" width="4%" height="20" align="absmiddle" alt="">&#8239;Email</a>&nbsp;
+  <a href="https://www.linkedin.com/in/christosbouronikos"><img src="assets/linkedin.svg" width="4%" height="18" align="absmiddle" alt="">&#8239;LinkedIn</a>&nbsp;
+  <a href="https://paypal.me/christosbouronikos"><img src="assets/paypal.svg" width="4%" height="20" align="absmiddle" alt="">&#8239;Support&#8239;my&#8239;work</a>
+</p>
